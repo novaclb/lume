@@ -50,8 +50,13 @@ nav [aria-current=true]{color:#fff;background:rgba(255,255,255,.14)}
 #field{flex:1;position:relative;touch-action:none;margin:4px 0 12px;border-radius:26px;cursor:grab}
 #field i{position:absolute;font-style:normal;font-size:15px;color:var(--soft);pointer-events:none}
 #word{position:absolute;pointer-events:none;font-size:24px;font-weight:300;transform:translate(-50%,0);white-space:nowrap;text-shadow:0 1px 14px rgba(13,14,52,.7)}
-#v-home{overflow-y:auto;overscroll-behavior:contain}#field{flex:1 0 176px}#v-home>.panel{flex:none}
+#v-home{overflow-y:auto;overscroll-behavior:contain}#field{flex:1 0 176px}@media(max-height:700px){#field{flex-basis:140px}.need{gap:8px}.need button{padding:7px 12px;min-height:54px;gap:10px}.need b{font-size:17px}}#v-home>.panel{flex:none}
 @media(max-height:640px){#v-home h1{font-size:27px;margin:0}#homeS{font-size:15px}#v-home{padding-top:0;padding-bottom:8px}#homeP{padding:12px 16px}#word{font-size:20px}}
+
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.need button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--glass);border-radius:20px;padding:11px 14px;min-height:62px;line-height:1.2}.need svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--sun);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.need b{display:block;font-weight:400;font-size:18px}.need span span{font-size:14px;color:var(--soft)}
+.rw{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:9px 0;border-radius:0;border-bottom:1px solid var(--line);line-height:1.25}.rw i{width:46px;height:46px;border-radius:50%;flex:none;background-size:cover}.rw b{display:block;font-weight:400;font-size:19px}.rw span span{font-size:15px;color:var(--soft)}.rw em{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft);white-space:nowrap}
+details.more{margin:14px 0}details.more>summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(13,14,52,.35);border-radius:22px;padding:8px 18px}details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:"";width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}details.more[open]>summary::after{transform:translateY(2px) rotate(225deg)}details.more[open]>summary{margin-bottom:14px}details.more>summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ans button{padding:12px 4px;font-size:18px}
 #ghost{position:absolute;width:52px;height:52px;margin:-26px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.7);pointer-events:none}
 #morning{margin-bottom:8px;border-radius:18px;padding:12px 16px}
 </style>
@@ -64,7 +69,7 @@ nav [aria-current=true]{color:#fff;background:rgba(255,255,255,.14)}
   <div id="ghost" hidden></div><div id="word"></div>
  </div>
  <div class="panel" id="morning" hidden></div>
- <div class="panel" id="homeP" aria-live="polite"></div>
+ <div class="panel" id="homeP" aria-live="polite" hidden></div><div class="need" id="needs"></div>
 </section>
 
 <!-- PARLA -->
@@ -119,13 +124,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
 <section class="v" id="v-sound" hidden>
  <div style="height:104px;flex:none"></div>
  <div class="scroll"><h1>Un suono in cui stare</h1>
- <p class="read" style="margin-bottom:12px">Scegli a che cosa ti serve, poi cambia quello che vuoi.</p><div class="row" id="sRic"></div>
-  <div class="panel" style="margin-top:16px;border-radius:22px">
- <div class="row"><button class="go" id="play">Accendi</button><button class="alt" id="sndEnd" hidden>Ho finito</button><button class="link" data-sci="frequenze">Cosa si sa</button></div><div class="mix"><label for="mTone">Nota</label><input type="range" id="mTone" min="0" max="100" value="45"><label for="mSea">Mare</label><input type="range" id="mSea" min="0" max="100" value="45"><label for="mLow">Fondo</label><input type="range" id="mLow" min="0" max="100" value="35"><label for="mEnv">Ambiente</label><input type="range" id="mEnv" min="0" max="100" value="50"><label for="mWav">Onde</label><input type="range" id="mWav" min="0" max="100" value="35"></div><div class="row"><button class="alt" id="sBg">Continua a schermo spento</button><button class="alt" id="sSave">Salva questo suono</button></div>
+ <p class="read" style="margin-bottom:12px">Tocca, e parte. Volume basso.</p><div class="row" id="sRic"></div>
+  <div class="row" style="margin-top:16px"><button class="go" id="play">Accendi</button><button class="alt" id="sBg">Continua a schermo spento</button><button class="alt" id="sndEnd" hidden>Ho finito</button></div><details class="more"><summary>Regola tu il suono</summary><div class="panel" style="margin-top:16px;border-radius:22px">
+ <div class="row"><button class="link" data-sci="frequenze">Cosa si sa</button></div><div class="mix"><label for="mTone">Nota</label><input type="range" id="mTone" min="0" max="100" value="45"><label for="mSea">Mare</label><input type="range" id="mSea" min="0" max="100" value="45"><label for="mLow">Fondo</label><input type="range" id="mLow" min="0" max="100" value="35"><label for="mEnv">Ambiente</label><input type="range" id="mEnv" min="0" max="100" value="50"><label for="mWav">Onde</label><input type="range" id="mWav" min="0" max="100" value="35"></div><div class="row"><button class="alt" id="sSave">Salva questo suono</button></div>
  <p style="margin:10px 0 0;color:var(--soft);font-size:15px">Il mare sale e scende sei volte al minuto. Volume basso: se copre una voce normale, è troppo.</p></div>
 <h2 class="sh">Ambienti</h2><div class="row" id="sAmb"></div>
 <h2 class="sh">Onde</h2><div class="row" id="sWav"></div><div class="row" style="margin-top:10px"><button class="alt" id="sEar"></button><button class="link" data-sci="onde">Cosa si sa</button></div><p id="sEarN" style="color:var(--soft);margin:6px 0 0"></p><p style="font-size:15px;color:var(--soft);margin-top:6px">Mai mentre guidi. Se soffri di epilessia, chiedi prima al medico.</p>
-<h2 class="sh">Note</h2><p id="hzNote" class="read"></p><div id="hz"></div></div>
+<h2 class="sh">Note</h2><p id="hzNote" class="read"></p><div id="hz"></div></details></div>
 </section>
 
 <!-- NOTTE -->
@@ -142,10 +147,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
   <p class="read">Scrivi le cose che domani ti aspettano. Precise: "chiamare Marco alle 10", non "lavoro". Le tengo io fino a domattina.</p>
   <form id="thForm" class="row" style="flex-wrap:nowrap"><input type="text" id="thIn" placeholder="Domani devo…" aria-label="Un pensiero per domani" maxlength="200"><button class="alt">Posa</button></form>
   <ul id="thList"></ul>
-  <p style="margin-top:16px">Per quanto resto con te?</p>
+  <div class="row" style="margin-top:18px"><button class="go" id="nGo">Spegni la luce</button><button class="alt" id="nBg">Solo suono, a schermo spento</button><button class="link" data-sci="notti">Cosa si sa</button></div><details class="more"><summary id="nSum">Cambia suono e durata</summary><p style="margin-top:16px">Per quanto resto con te?</p>
   <div class="row" id="nMin"></div>
   <div class="row" style="margin:12px 0"><button class="alt" id="nVoice" aria-pressed="true">Parole a voce</button><button class="alt" id="nWv" aria-pressed="false">Onde lente: no</button></div><p>Che suono vuoi?</p><div class="row" id="nSc" style="margin-bottom:14px"></div>
-  <div class="row"><button class="go" id="nGo">Spegni la luce</button><button class="alt" id="nBg">Solo suono, a schermo spento</button><button class="link" data-sci="notti">Cosa si sa</button></div>
+  </details>
  </div>
  <div id="nightPlay" hidden><div id="shuffle"></div><div class="row" id="nightCtl"><button class="alt" id="nAwake">Sono sveglio da un po'</button><button class="alt" id="nStop">Esci</button></div></div>
 </section>
@@ -172,12 +177,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
 
 <!-- ESPLORA -->
 <style>
-#tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-#tiles button{text-align:left;border-radius:22px;padding:14px 16px;min-height:124px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.22;color:#fff;background-size:cover}
-#tiles b{font-weight:500;font-size:19px}#tiles span{font-size:15px;opacity:.92}
-#tiles .wide{grid-column:1/-1;min-height:148px}
+#tiles{margin:4px 0 12px}#tiles h2{margin:20px 0 2px}
 </style>
-<section class="v" id="v-exp" hidden><div class="scroll"><h1>Cosa ti serve?</h1><div id="tiles"></div><h2 style="margin-top:18px">Gesti da due minuti</h2><div class="row" id="quick"></div></div></section>
+<section class="v" id="v-exp" hidden><div class="scroll"><h1>Tutto quello che c'è</h1><div id="tiles"></div></div></section>
 
 <!-- VIAGGIO ASTRALE -->
 <style>
@@ -240,9 +242,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
  <h1 id="skyH">Il tuo cielo</h1><p id="skyS" style="color:var(--soft)"></p>
  <svg id="stars" role="img" aria-label="Le tue stelle"></svg><p id="starD" aria-live="polite" style="min-height:26px"></p>
  <div class="panel" style="border-radius:22px;margin-bottom:12px"><h2>Cosa fa bene a te</h2><div id="good" class="good"></div>
- <h2>Le tue prove</h2><p style="color:var(--soft)">Le volte in cui ce l'hai fatta. Te le ricordo io quando manca la voglia.</p><div id="wins"></div><div id="luxs"></div><h2 style="margin-top:20px">Cosa ricordo di te</h2><div id="mems"></div></div>
- <div class="row"><button class="go" id="letter" hidden>Scrivimi una lettera</button><button class="alt" data-sci="tutto">Le prove, una per una</button><button class="alt" id="luceBtn"></button><button class="alt" id="codeBtn">Codice</button><button class="alt" id="outBtn">Esci dalla mia area</button><button class="alt" id="wipe">Cancella tutto</button><button class="alt" id="fbBtn" hidden>Collega i due telefoni</button><button class="alt" id="bkOut">Salva una copia</button><button class="alt" id="bkIn">Riprendi una copia</button><input type="file" id="bkF" accept=".json,application/json" hidden></div>
- <p style="font-size:15px;color:var(--soft);margin-top:14px" id="where"></p>
+ <h2>Le volte in cui ce l'hai fatta</h2><p style="color:var(--soft)">Te le ricordo io quando manca la voglia.</p><div id="wins"></div><div id="luxs"></div><h2 style="margin-top:20px">Cosa ricordo di te</h2><div id="mems"></div></div>
+ <div class="row"><button class="go" id="letter" hidden>Scrivimi una lettera</button><button class="alt" data-sci="tutto">Le prove, una per una</button><button class="alt" id="luceBtn"></button><button class="alt" id="outBtn">Esci dalla mia area</button><button class="alt" id="fbBtn" hidden>Collega i due telefoni</button><input type="file" id="bkF" accept=".json,application/json" hidden></div>
+ <details class="more"><summary>Impostazioni</summary><div class="row"><button class="alt" id="codeBtn">Codice</button><button class="alt" id="bkOut">Salva una copia</button><button class="alt" id="bkIn">Riprendi una copia</button><button class="alt" id="wipe">Cancella tutto</button></div></details><p style="font-size:15px;color:var(--soft);margin-top:14px" id="where"></p>
 </div></section>
 </main>
 <nav id="nav" aria-label="Sezioni" hidden>
@@ -392,10 +394,10 @@ const snd={on:false,hz:396,
  wave(up,sec){if(!this.c)return;const t=this.c.currentTime;this.swell.gain.setTargetAtTime(up?1:.22,t,sec/2.4);this.f.frequency.setTargetAtTime(up?1300:320,t,sec/2.4)},
  start(fade=3){this.init();if(!this.c)return;this.set();const g=this.m.gain,t=this.c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.7,t,fade/3);this.on=true;clearTimeout(this.w);const go=u=>{if(!this.on)return;if(!breath.on)this.wave(u,u?4:6);this.w=setTimeout(go,u?4000:6000,!u)};go(true);soundUI()},
  stop(fade=2){this.on=false;clearTimeout(this.w);if(this.c){const t=this.c.currentTime;this.m.gain.cancelScheduledValues(t);this.m.gain.setTargetAtTime(0,t,fade/3)}soundUI()}};
-function soundUI(){sui2();$('play').textContent=snd.on?'Spegni':'Accendi';$('sndEnd').hidden=!(ses&&ses.p==='suono');const h=HZ.find(q=>q[0]===snd.hz);$('hzNote').textContent=h[2]+' È il tema che le dà la tradizione: prendilo come il titolo di una canzone.';for(const b of $('hz').children)b.setAttribute('aria-pressed',+b.dataset.h===snd.hz);$('brSound').setAttribute('aria-pressed',snd.on);$('brSound').textContent=snd.on?'Togli il mare':'Aggiungi il mare'}
+function soundUI(){sui2();$('play').textContent=snd.on?'Spegni':'Accendi';const h=HZ.find(q=>q[0]===snd.hz);$('hzNote').textContent=h[2]+' È il tema che le dà la tradizione: prendilo come il titolo di una canzone.';for(const b of $('hz').children)b.setAttribute('aria-pressed',+b.dataset.h===snd.hz);$('brSound').setAttribute('aria-pressed',snd.on);$('brSound').textContent=snd.on?'Togli il mare':'Aggiungi il mare'}
 for(const [h,n] of HZ){const b=el('button');b.type='button';b.dataset.h=h;b.append(el('b','',h),el('span','',n));b.onclick=()=>{snd.hz=h;if(+$('mTone').value<10)$('mTone').value=40;if(!snd.on)playSound();else snd.set();soundUI()};$('hz').append(b)}
 function playSound(){if(!ses||ses.p!=='suono')begin('suono');snd.start()}
-$('play').onclick=()=>snd.on?snd.stop():playSound();$('sndEnd').onclick=()=>{snd.stop();finish()};
+$('play').onclick=()=>{if(!snd.on)return playSound();snd.stop();if(ses?.p==='suono')finish()};$('sndEnd').onclick=()=>{snd.stop();finish()};
 for(const i of ['mTone','mSea','mLow'])$(i).oninput=()=>snd.set();
 
 /* ============ VOCE ============ */
@@ -429,10 +431,11 @@ function place(){ // la luce ha un posto in ogni schermata
  else if(view==='who')sun(c,.13,30);
  else sun(c,104/H,26)}
 const ROOT={home:1,exp:1,talk:1,sky:1,dia:1,who:1};
-function go(v){if(!me&&v!=='who')v='who';if(v!=='breath')breath.stop();if(v!=='astro')flyStop();clearInterval(ripTm);if(view==='night'&&v!=='night')nightStop(false);if(v==='sound'&&ses&&ses.p!=='suono')ses=null;view=v;
- for(const s of document.querySelectorAll('.v'))s.hidden=s.id!=='v-'+v;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===(ROOT[v]?v:'exp'));$('nav').hidden=v==='who';for(const q of document.querySelectorAll('#v-'+v+' .scroll'))q.scrollTop=0;$('back').textContent=ROOT[v]?'Lume':'‹ Indietro';
- if(v==='home')home();if(v==='talk')talk();if(v==='breath')breath.reset();if(v==='sound')soundUI();if(v==='night')night();if(v==='sky')skyView();if(v==='path')pathView();if(v==='exp')explore();if(v==='dia')diary();if(v==='pre')pre();else preStop();if(v==='plan')planV();if(v==='astro')asPick();if(v==='rip')rip();place()}
-$('back').onclick=()=>{if(ROOT[view])return me&&go('home');hush();snd.stop();ses=null;go('exp')};
+let rootV='home';
+function go(v){if(ROOT[view]&&!ROOT[v]&&view!=='who')rootV=view;if(!me&&v!=='who')v='who';if(v!=='breath')breath.stop();if(v!=='astro')flyStop();clearInterval(ripTm);if(view==='night'&&v!=='night')nightStop(false);if(v==='sound'&&ses&&ses.p!=='suono')ses=null;view=v;
+ for(const s of document.querySelectorAll('.v'))s.hidden=s.id!=='v-'+v;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===(ROOT[v]?v:rootV));$('nav').hidden=v==='who';for(const q of document.querySelectorAll('#v-'+v+' .scroll'))q.scrollTop=0;$('back').textContent=ROOT[v]?'Lume':'‹ Indietro';
+ if(v==='home'){if(!mood.set&&!(ses&&ses.done))mood.x=mood.y=0;home()}if(v==='talk')talk();if(v==='breath')breath.reset();if(v==='sound')soundUI();if(v==='night')night();if(v==='sky')skyView();if(v==='path')pathView();if(v==='exp')explore();if(v==='dia')diary();if(v==='pre')pre();else preStop();if(v==='plan')planV();if(v==='astro')asPick();if(v==='rip')rip();place()}
+$('back').onclick=()=>{if(ROOT[view])return me&&go('home');if(view==='pre'&&pp)return $('preQ').click();if(view==='pre'&&pI){pI='';return pre()}if(view==='astro'&&asK&&!fly){asK=null;return asPick()}hush();snd.stop();ses=null;asK=null;go(rootV)};
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;hush();const v=b.dataset.v;if(v!=='talk')snd.on&&snd.stop();if(ses&&ses.p!=='parla')ses=null;go(v)};
 
 /* ============ ADESSO ============ */
@@ -448,28 +451,30 @@ function choose(){const q=quad(mood),base={ap:['respiro','sensi','parla','frase'
  if(late()&&mood.y>-.6)base.unshift('notte');for(const k in PR)if(!base.includes(k))base.push(k);return {list:base,why:base[0]==='notte'?'':why,base:base.splice(0,base.length,...base.filter(x=>x!=='parla'))}}
 let sug=null,si=0;
 function stats(){const m={};for(const o of all('pr'))if(o.b&&o.a){const s=m[o.p]=m[o.p]||{p:o.p,n:0,s:0,up:0};s.n++;const d=o.a.y-o.b.y;s.s+=d;if(d>.08)s.up++}return Object.values(m).map(s=>({...s,d:s.s/s.n}))}
-function home(){const P=$('homeP'),after=ses&&ses.done;$('homeT').textContent=after?'E adesso?':`Dove sei, ${WHO[me]}?`;$('homeS').textContent=after?'Sposta la luce dove sei arrivato. Anche se non è cambiato niente.':'Trascina la luce nel punto che ti somiglia.';
+const ICO={calma:'<path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/>',parla:'<path d="M4 12a8 7 0 1 1 4 6l-4 2 1-4a7 7 0 0 1-1-4z"/>',notte:'<path d="M19 14.500A8 8 0 1 1 9.500 5a6.500 6.500 0 0 0 9.500 9.500z"/>',voglia:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M5 9l1.500 1.500M19 9l-1.500 1.500"/>',pre:'<path d="M12 3c2.500 3 3.500 5 3.500 7a3.500 3.500 0 0 1-7 0c0-2 1-4 3.500-7zM9 17h6M8 21h8"/>',via:'<circle cx="12" cy="12" r="4"/><path d="M3 15c-1 3 3 3 9 0s10-7 9-9-4-1-6 0"/>'};
+const NE=[['calma','Calmarmi','3 minuti',()=>startP('respiro')],['parla','Sfogarmi','Ti faccio domande',()=>go('talk')],['notte','Dormire','Suoni e buio',()=>startP('notte')],['voglia','Ritrovare la voglia','3 minuti',()=>startP('riparti')],['pre','Pregare','O un mantra',()=>startP('pre')],['via','Viaggiare','A occhi chiusi',()=>startP('astrale')]];
+function needs(on){const N=$('needs');N.hidden=!on;N.replaceChildren();if(!on)return;for(const [i,t,d,f] of late()?[NE[2],...NE.filter(n=>n!==NE[2])]:NE){const b=btn('','',f),q=el('span');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg>`;q.append(el('b','',t),el('span','',d));b.append(q);N.append(b)}}
+function home(){const P=$('homeP'),after=ses&&ses.done;$('homeT').textContent=after?'E adesso, come va?':mood.set?'Ti propongo questo':'Che cosa ti serve?';$('homeS').textContent=after?'Un tocco e basta. Vale anche "uguale".':mood.set?'In base a dove hai messo la luce.':'Tocca e si parte. Se non lo sai, trascina la luce dove ti senti: scelgo io.';
  $('ghost').hidden=!after;if(after){$('ghost').style.left=50+ses.b.x*40+'%';$('ghost').style.top=50-ses.b.y*38+'%'}
- showWord();P.replaceChildren();const r=el('div','row');
- if(after){r.append(btn('Sono qui','go',saveAfter));P.append(r)}
- else if(!mood.set){r.append(btn('Sono qui','go',()=>{mood.set=true;sug=null;home()}),btn('Vorrei parlare','alt',()=>go('talk')));P.append(r);const o=active(),l=o?`${PATHS[o.p][0]}: ${day(o.last)===day(Date.now())?'riprende domani':'sera '+(o.i+1)+' di 7'}`:'Non lo so, fammi vedere cosa c\'è';P.append(btn(l,'link',()=>{if(!o)return go('exp');pk=o.p;go('path')}))}
- else{if(!sug){sug=choose();si=0}const id=sug.list[si%sug.list.length],[t,d,s]=PR[id];P.append(el('h2','',t),el('p','',(si===0&&sug.why?sug.why+' ':'')+d));r.append(btn('Cominciamo','go',()=>startP(id)),btn('Altro','alt',()=>{si++;home()}));const k=el('button','link','Cosa si sa');k.dataset.sci=s;r.append(k);P.append(r);
+ showWord();P.replaceChildren();P.hidden=!after&&!mood.set;needs(!after&&!mood.set);const r=el('div','row');
+ if(after){const g=el('div','ans');for(const [t,dy,k] of [['Meglio',.36,.6],['Uguale',0,1],['Peggio',-.26,1]])g.append(btn(t,dy>0?'go':'alt',()=>{mood.y=ses.b.y+dy;mood.x=ses.b.x*k;saveAfter(t)}));P.append(g)}
+ else if(mood.set){if(!sug){sug=choose();si=0}const id=sug.list[si%sug.list.length],[t,d,s]=PR[id];P.append(el('h2','',t),el('p','',(si===0&&sug.why?sug.why+' ':'')+d));r.append(btn('Cominciamo','go',()=>startP(id)),btn('Altro','alt',()=>{si++;home()}),btn('Scelgo io','link',()=>{mood.set=false;sug=null;home()}));P.append(r);
   if(mood.y<-.7)P.append(btn('È troppo. Voglio una persona vera','link',help))}
  morning();requestAnimationFrame(place)}
-function showWord(){const w=$('word');w.textContent=wordAt(mood);w.style.left=clamp(50+mood.x*40,26,74)+'%';w.style.top=`calc(${50-mood.y*38}% + 32px)`;if(mood.y<-.72)w.style.top=`calc(${50-mood.y*38}% - 70px)`;$('field').setAttribute('aria-valuetext',wordAt(mood));$('field').setAttribute('aria-valuenow',Math.round(mood.y*100))}
+function showWord(){const w=$('word');w.textContent=!mood.set&&!dragging&&!(ses&&ses.done)?'':wordAt(mood);w.style.left=clamp(50+mood.x*40,26,74)+'%';w.style.top=`calc(${50-mood.y*38}% + 32px)`;if(mood.y<-.72)w.style.top=`calc(${50-mood.y*38}% - 70px)`;$('field').setAttribute('aria-valuetext',wordAt(mood));$('field').setAttribute('aria-valuenow',Math.round(mood.y*100))}
 const F=$('field'),mv=e=>{const f=F.getBoundingClientRect();mood.x=clamp(((e.clientX-f.left)/f.width-.5)/.4,-1,1);mood.y=clamp((.5-(e.clientY-f.top)/f.height)/.38,-1,1);showWord();place()};
-F.onpointerdown=e=>{dragging=true;try{F.setPointerCapture(e.pointerId)}catch{}if(mood.set&&!(ses&&ses.done)){mood.set=false;sug=null}mv(e)};F.onpointermove=e=>dragging&&mv(e);
-F.onpointerup=F.onpointercancel=()=>{if(!dragging)return;dragging=false;home()};
+F.onpointerdown=e=>{if(ses&&ses.done)return;dragging=true;try{F.setPointerCapture(e.pointerId)}catch{}if(mood.set&&!(ses&&ses.done)){mood.set=false;sug=null}mv(e)};F.onpointermove=e=>dragging&&mv(e);
+F.onpointerup=F.onpointercancel=()=>{if(!dragging)return;dragging=false;mood.set=true;sug=null;home()};
 $('v-home').onscroll=()=>place();
-F.onkeydown=e=>{const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!d)return;e.preventDefault();mood.x=clamp(mood.x+d[0],-1,1);mood.y=clamp(mood.y+d[1],-1,1);if(!(ses&&ses.done)&&mood.set){mood.set=false;sug=null;home()}showWord();place()};
+F.onkeydown=e=>{if(ses&&ses.done)return;if(e.key==='Enter'){mood.set=true;sug=null;return home()}const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!d)return;e.preventDefault();mood.x=clamp(mood.x+d[0],-1,1);mood.y=clamp(mood.y+d[1],-1,1);if(!(ses&&ses.done)&&mood.set){mood.set=false;sug=null;home()}showWord();place()};
 function begin(p){ses={p,b:{x:mood.x,y:mood.y},t:Date.now()}}
 function finish(){if(!ses)return go('home');ses.done=true;ses.b={...ses.b};go('home')}
 function startP(id){if(id==='pre'){begin('pre');pI='';return go('pre')}if(id==='plan')return go('plan');if(id==='notte')return go('night');begin(id);if(id==='parla')go('talk');else if(id==='respiro')go('breath');else if(id==='suono')go('sound');else if(id==='occhi')uni();else if(id==='astrale')go('astro');else if(id==='riparti')go('rip');else gesture(id)}
-function saveAfter(){const s=ses,a={x:mood.x,y:mood.y},d=a.y-s.b.y,e=s.b.x-a.x;put({k:'pr',p:s.p,b:s.b,a,n:s.note||''});ses=null;mood.set=false;sug=null;home();
+function saveAfter(v){const s=ses,a={x:mood.x,y:mood.y},d=a.y-s.b.y,e=s.b.x-a.x;put({k:'pr',p:s.p,b:s.b,a,v,n:s.note||''});ses=null;mood.set=false;sug=null;home();
  const P=$('homeP');let t,x;
  if(d>.3)[t,x]=['Guarda quanta strada','Una stella in più nel tuo cielo.'];else if(d>.08)[t,x]=['Un po\' più leggero','Basta così, non serve di più.'];else if(d<-.12)[t,x]=['Questa volta non ha aiutato','Succede. Me lo segno, così la prossima volta ti propongo altro.'];else if(e>.25)[t,x]=['Più fermo di prima','Il peso è lo stesso, ma lo tieni meglio.'];else[t,x]=['Sei rimasto lì','Va bene. Essertene accorto conta.'];
  const r=el('div','row');r.append(btn('Torna alla tua serata','go',()=>{P.replaceChildren(el('h2','','A quando vuoi tu.'),el('p','','Puoi chiudere Lume. Qui non si perde nessuna serie e nessuno ti aspetta al varco.'))}));if(hour()<18&&hour()>4)r.firstChild.textContent='Torna alla tua giornata';if(d<.08){r.append(btn('Proviamo altro','alt',()=>{mood.set=true;home()}))}if(mood.y<-.6)r.append(btn('Aiuto da una persona','alt',help));
- P.replaceChildren(el('h2','',t),el('p','',x),r)}
+ P.hidden=false;needs(false);$('homeT').textContent='Fatto';$('homeS').textContent='';P.replaceChildren(el('h2','',t),el('p','',x),r)}
 function morning(){const M=$('morning'),now=Date.now(),n=all('night').at(-1),th=all('th').filter(o=>!o.shut&&now-o.t>4*36e5),pc=all('pact').filter(o=>!o.shut&&(now-o.t>5*36e5||day(o.t)!==day(now)))[0],lu=luci.filter(o=>o.to===me&&!o.seen).sort((a,b)=>a.t-b.t)[0];M.hidden=true;M.replaceChildren();if((ses&&ses.done)||mood.set)return;const r=el('div','row');
  if(lu){M.hidden=false;r.append(btn('L\'ho letta','go',()=>luRead(lu)),btn('Rispondi','alt',()=>{luRead(lu);luceSheet()}));M.append(el('p','',`${WHO[lu.from]} ti ha lasciato una luce:`),el('p','read',String(lu.x)),r)}
  else if(pc){M.hidden=false;r.append(btn('Fatto','go',()=>{put({...pc,shut:'fatto'});put({k:'win',x:pc.x});M.replaceChildren(el('p','','Segnata tra le tue prove. La prossima volta che manca la voglia, te la ricordo.'));place()}),btn('Non ancora','alt',()=>{M.replaceChildren(el('p','','Nessun processo. Forse era troppo grande: la facciamo più piccola?'));const q=el('div','row');q.append(btn('Sì','go',()=>{put({...pc,shut:'piccola'});startP('riparti')}),btn('La lascio andare','alt',()=>{put({...pc,shut:'via'});home()}));M.append(q);place()}));M.append(el('p','','La promessa era questa: '+pc.x),r)}
@@ -551,8 +556,13 @@ $('fbBtn').onclick=()=>{const b=$('sheetIn'),m=el('p');m.style.minHeight='26px';
 /* ============ ESPLORA ============ */
 const glow=(x,y,c)=>`radial-gradient(circle at ${x}% ${y}%,#fff 0 5%,${c} 6%,transparent 34%)`;
 const TL=[['plan','14 giorni per stare meglio','Un obiettivo, un voto al giorno','radial-gradient(circle at 80% 92%,#ffe0ae 0 14%,transparent 14.6%),linear-gradient(100deg,transparent 40%,rgba(255,224,174,.35)),linear-gradient(#4a2f7a,#d9607a)',1],['astrale','Viaggio astrale','Uscire dal corpo, il passato, il futuro',`${glow(76,34,'rgba(255,190,130,.75)')},conic-gradient(from 20deg at 76% 34%,#1b1b5c,#4b2f86,#1b1b5c,#7a3c8c,#1b1b5c,#3b2a78,#1b1b5c)`,1],['pre','Preghiere e mantra','Protezione, luce, abbondanza','repeating-conic-gradient(from 0deg at 74% 30%,rgba(255,224,174,.34) 0 5deg,transparent 5deg 18deg),linear-gradient(#2a2068,#a0478f)'],['riparti','Ritrovare la voglia','Quando manca la spinta','radial-gradient(circle at 78% 105%,#ffe0ae 0 12%,rgba(255,180,110,.8) 13%,transparent 55%),linear-gradient(#7a3c8c,#e0526c)'],['respiro','Calmarmi','Un respiro che parte dal tuo','repeating-radial-gradient(circle at 74% 34%,rgba(255,224,174,.55) 0 2px,transparent 3px 15px),linear-gradient(150deg,#2e2a7c,#a0478f)'],['notte','Dormire','Poso io la giornata','radial-gradient(circle at 70% 30%,#0b0f33 0 11%,transparent 11.6%),radial-gradient(circle at 76% 32%,#ffe2b8 0 13%,transparent 13.6%),linear-gradient(#0b0f33,#3b2a78)'],['occhi','Sentirmi piccolo','Fino al bordo dell\'universo',`${glow(74,32,'rgba(255,210,160,.5)')},repeating-radial-gradient(ellipse at 74% 32%,rgba(255,255,255,.28) 0 1px,transparent 2px 13px),linear-gradient(#0d0f3a,#4a2f7a)`],['suono','Un suono','Pioggia, bosco, campane, onde','repeating-linear-gradient(96deg,rgba(255,240,220,.22) 0 2px,transparent 2px 12px),linear-gradient(140deg,#5a3690,#e8606a)'],['path','Sette sere','Un percorso, una sera alla volta','radial-gradient(circle at 20% 30%,#ffe0ae 0 4%,transparent 4.6%),radial-gradient(circle at 38% 24%,#ffe0ae 0 4%,transparent 4.6%),radial-gradient(circle at 56% 24%,rgba(255,255,255,.5) 0 4%,transparent 4.6%),radial-gradient(circle at 74% 30%,rgba(255,255,255,.5) 0 4%,transparent 4.6%),linear-gradient(#231f63,#8a3f8c)']];
-for(const [id,t,x,bg,w] of TL){const b=btn('',w||id==='path'?'wide':'',()=>{if(id==='path'){pk=null;go('path')}else startP(id)});b.style.background=`linear-gradient(transparent 30%,rgba(11,13,48,.62)),${bg}`;b.append(el('b','',t),el('span','',x));$('tiles').append(b)}
-for(const [id,t] of [['sensi','Tornare nella stanza'],['stringi','Sciogliere il corpo'],['nome','Dare un nome'],['frase','Allontanare un pensiero'],['passo','Un passo piccolo'],['insieme','Voi due, insieme']])$('quick').append(btn(t,'alt',()=>startP(id)));
+const GR=[['Notte',[['notte','Dormire','Poso io la giornata','20 min'],['suono','Un suono','Pioggia, musica, campane, onde','quanto vuoi']]],
+['Mente',[['parla','Sfogarmi','Scrivi, ti faccio domande','10 min'],['riparti','Ritrovare la voglia','Quando manca la spinta','3 min'],['nome','Dare un nome','A quello che senti','2 min'],['frase','Allontanare un pensiero','Quello che non molla','2 min'],['passo','Un passo piccolo','Per cominciare una cosa','2 min']]],
+['Corpo',[['respiro','Calmarmi','Un respiro che parte dal tuo','3 min'],['astrale:corpo','Riposare i muscoli','Luce calda, dopo la sala','6 min'],['stringi','Sciogliere il corpo','Stringi e lascia','2 min'],['sensi','Tornare nella stanza','Quando l\'ansia sale','2 min']]],
+['Spirito',[['pre','Preghiere e mantra','Protezione, luce, abbondanza','5 min'],['astrale','Viaggio astrale','Uscire dal corpo, passato, futuro','5 min'],['occhi','Sentirmi piccolo','Fino al bordo dell\'universo','3 min']]],
+['Ballo e noi due',[['astrale:ballo','Ballare a occhi chiusi','Prima di una gara','5 min'],['insieme','Voi due, insieme','Un telefono solo in mezzo','5 min']]],
+['Un po\' al giorno',[['plan','14 giorni','Un obiettivo, un voto al giorno',''],['path','Sette sere','Una lettura e una domanda','']]]];
+for(const [h,L] of GR){$('tiles').append(el('h2','',h));for(const [id,t,x,m] of L){const b=btn('','rw',()=>{if(id==='path'){pk=null;go('path')}else if(id==='parla')go('talk');else run(id)}),i=el('i'),q=el('span'),T=TL.find(z=>z[0]===id.split(':')[0]);i.style.background=T?T[3]:{Mente:'radial-gradient(circle at 34% 34%,#ffe0ae 0 16%,transparent 17%),linear-gradient(#5a3690,#e0709a)',Corpo:'radial-gradient(circle at 60% 66%,#ffe0ae 0 22%,transparent 23%),linear-gradient(#2e2a7c,#a0478f)'}[h]||'radial-gradient(circle at 38% 50%,#ffe0ae 0 17%,transparent 18%),radial-gradient(circle at 64% 50%,#ef8fa6 0 17%,transparent 18%),linear-gradient(#231f63,#8a3f8c)';if(id==='astrale:ballo')i.style.background='radial-gradient(ellipse at 50% 78%,#ffe0ae 0 24%,transparent 26%),linear-gradient(#4b2f86,#e0526c)';q.append(el('b','',t),el('span','',x));b.append(i,q);if(m)b.append(el('em','',m));$('tiles').append(b)}}
 function explore(){}
 
 /* ============ VIAGGIO ASTRALE ============ */
@@ -925,7 +935,7 @@ snd.set=function(){s0.call(this);if(!this.eg)return;const c=this.c,t=c.currentTi
 const mixSet=(tone,sea,low,sc='',env=50,wv='',wav=35)=>{$('mTone').value=tone;$('mSea').value=sea;$('mLow').value=low;$('mEnv').value=env;$('mWav').value=wav;mx.sc=sc;mx.wv=wv};
 // ricette: nota Hz, volumi nota/mare/fondo, ambiente, onde
 const RC=[['Per dormire',396,[0,0,15,'pioggia',55,'delta',25]],['Musica per dormire',396,[0,12,0,'musica',55,'',0]],['Proiezione astrale',528,[10,0,25,'coro',45,'theta',40]],['Prima della gara',741,[0,45,10,'cuore',40,'alfa',30]],['Preghiera',528,[12,0,15,'campane',60,'',0]],['Riposo del corpo',285,[18,25,25,'marrone',30,'delta',25]],['Notte fuori',396,[0,0,0,'bosco',65,'',0]]];
-function useMix(hz,a){snd.hz=hz;mixSet(...a);if(!snd.on)playSound();else snd.set();soundUI()}
+function useMix(hz,a,n){mx.r=n;snd.hz=hz;mixSet(...a);if(!snd.on)playSound();else snd.set();soundUI()}
 let bg=null,bgT=0;
 // un file vero, cosi' il telefono puo' continuare a schermo spento
 function wav(fade){const D=120,N=D*SR,E=mx.sc?gen(mx.sc):null,v={t:vol('mTone')*.16*Math.min(1,396/snd.hz+.15),s:vol('mSea')*.55,l:vol('mLow')*.13,e:vol('mEnv')*1.5,w:vol('mWav')*.28},b=new ArrayBuffer(44+N*4),d=new DataView(b),o=new Int16Array(b,44),P=Math.PI*2,q=f=>Math.round(f*D)/D*P/SR,S=(p,x)=>{for(let i=0;i<4;i++)d.setUint8(p+i,x.charCodeAt(i))};
@@ -942,10 +952,10 @@ $('bgBtn').onclick=bgStop;
 function bgAsk(){const b=$('sheetIn'),r=el('div','row');for(const [m,t] of [[30,'30 minuti'],[60,'1 ora'],[0,'Tutta la notte']])r.append(btn(t,m===30?'go':'alt',()=>bgPlay(m)));b.replaceChildren(el('h1','','A schermo spento'),el('p','read','Per quanto tempo?'),r,btn('Annulla','link',()=>$('sheet').close()));$('sheet').showModal()}
 // la pagina dei suoni
 const pick1=(box,L,cur,f)=>{box.replaceChildren();for(const [k,t] of L){const b=btn(t,cur()===k?'go':'alt',()=>f(k));b.setAttribute('aria-pressed',cur()===k);box.append(b)}};
-function sui2(){if(!$('sRic'))return;const R=$('sRic');R.replaceChildren();for(const [t,h,a] of RC)R.append(btn(t,'alt',()=>useMix(h,a)));for(const o of all('mix')){const b=btn(o.x,'alt',()=>useMix(o.hz,o.a));R.append(b)}
+function sui2(){if(!$('sRic'))return;const R=$('sRic');R.replaceChildren();for(const [t,h,a] of RC)R.append(btn(t,mx.r===t&&snd.on?'go':'alt',()=>useMix(h,a,t)));for(const o of all('mix')){const b=btn(o.x,mx.r===o.id&&snd.on?'go':'alt',()=>useMix(o.hz,o.a,o.id));R.append(b)}
  const on=()=>{if(!snd.on)playSound();else snd.set();soundUI()};
- pick1($('sAmb'),[['','Nessuno'],...Object.keys(SC).map(k=>[k,SC[k][0]])],()=>mx.sc,k=>{mx.sc=k;if(k&&+$('mEnv').value<10)$('mEnv').value=50;on()});
- pick1($('sWav'),[['','Nessuna'],...Object.keys(WV).map(k=>[k,WV[k][1]])],()=>mx.wv,k=>{mx.wv=k;if(k&&+$('mWav').value<10)$('mWav').value=35;on()});
+ pick1($('sAmb'),[['','Nessuno'],...Object.keys(SC).map(k=>[k,SC[k][0]])],()=>mx.sc,k=>{mx.sc=k;mx.r='';if(k&&+$('mEnv').value<10)$('mEnv').value=50;on()});
+ pick1($('sWav'),[['','Nessuna'],...Object.keys(WV).map(k=>[k,WV[k][1]])],()=>mx.wv,k=>{mx.wv=k;mx.r='';if(k&&+$('mWav').value<10)$('mWav').value=35;on()});
  $('sEar').textContent=mx.ear?'Con le cuffie':'Senza cuffie';$('sEar').hidden=!mx.wv;$('sEarN').textContent=!mx.wv?'':mx.ear?'Due suoni quasi uguali, uno per orecchio: la pulsazione nasce nella testa.':'Un suono solo che pulsa, si sente anche dall\'altoparlante.'}
 $('sEar').onclick=()=>{mx.ear=!mx.ear;if(snd.on)snd.set();soundUI()};$('sBg').onclick=bgAsk;for(const i of ['mEnv','mWav'])$(i).oninput=()=>snd.set();
 $('sSave').onclick=()=>{const b=$('sheetIn'),i=el('input'),r=el('div','row');i.type='text';i.maxLength=40;i.id='mixN';i.placeholder='Il nostro, prima di dormire';i.setAttribute('aria-label','Nome del mix');r.style.marginTop='12px';r.append(btn('Salva','go',()=>{const x=i.value.trim();if(!x)return i.focus();put({k:'mix',x,hz:snd.hz,a:[+$('mTone').value,+$('mSea').value,+$('mLow').value,mx.sc,+$('mEnv').value,mx.wv,+$('mWav').value]});$('sheet').close();soundUI()}),btn('Annulla','link',()=>$('sheet').close()));b.replaceChildren(el('h1','','Dai un nome a questo suono'),i,r);for(const o of all('mix')){const q=el('div','mem');q.append(el('span','',o.x),btn('Togli','link',()=>{del(o.id);q.remove();soundUI()}));b.append(q)}$('sheet').showModal()};
@@ -1013,7 +1023,7 @@ function preEnd(){const k=pI;const t=pp.t;clearTimeout(pp.tm);pp=null;$('preP').
 const G4={
 sonno:['Dormire meglio','Come hai dormito stanotte?',['notte','stringi','pre:notte','astrale:corpo'],['Sveglia alla stessa ora, anche se la notte è stata storta','Ultimo caffè prima di pranzo','Dieci minuti di luce fuori, al mattino','Telefono in un\'altra stanza, da mezz\'ora prima','A letto solo quando arriva il sonno','Niente sonnellini lunghi: venti minuti al massimo','Doccia calda un\'ora prima di dormire']],
 gara:['Arrivare calmi in gara','Quanta calma hai avuto oggi, ballando o pensando alla gara?',['respiro','astrale:ballo','frase','pre:gara'],['Tre respiri lenti prima di ogni inizio di musica','Una correzione sola per allenamento','Ballare il programma una volta senza fermarsi, qualunque cosa succeda','Scrivere che cosa farei se sbaglio il primo passo','Dirsi una cosa buona a testa, a fine sala','Provare con gli abiti e le scarpe della gara','Guardare un video e segnare tre cose riuscite']],
-voglia:['Ritrovare la voglia','Quanta voglia hai avuto oggi?',['riparti','passo','pre:luce','astrale:futuro'],['Cinque minuti di una cosa che una volta mi piaceva','Uscire, lungo due canzoni','Una canzone senza tecnica','Vedere una persona che mette di buon umore','Finire una cosa piccola lasciata a metà','Mezz\'ora di riposo vero','Rileggere le mie prove, in Io']],
+voglia:['Ritrovare la voglia','Quanta voglia hai avuto oggi?',['riparti','passo','pre:luce','astrale:futuro'],['Cinque minuti di una cosa che una volta mi piaceva','Uscire, lungo due canzoni','Una canzone senza tecnica','Vedere una persona che mette di buon umore','Finire una cosa piccola lasciata a metà','Mezz\'ora di riposo vero','Rileggere, in Io, le volte in cui ce l\'ho fatta']],
 luce:['Più serenità','Quanta serenità hai avuto oggi?',['respiro','pre:luce','nome','occhi'],['Scrivere una cosa buona nel diario','Niente notizie e social fino a colazione','Dieci minuti a piedi, senza cuffie','Dire no a una cosa','Chiamare qualcuno invece di scrivere','Fare una cosa per volta, per un\'ora','Ringraziare una persona, a voce']],
 noi:['Noi due','Quanto vi siete sentiti vicini oggi?',['insieme','pre:noi','respiro','insieme'],['Un abbraccio di venti secondi','Dieci minuti senza telefoni e senza parlare di ballo','Lasciare una luce all\'altra persona','Chiedere: com\'è andata davvero oggi?','Ridere di un errore, insieme','Una correzione in meno, un grazie in più','Fare una cosa che piace all\'altra persona']]};
 const plan=()=>all('plan').filter(o=>!o.shut).at(-1),pAv=L=>L.reduce((a,b)=>a+b)/L.length;
@@ -1059,7 +1069,7 @@ const TOOLS=[
 {name:'chiedi_di_ricordare',description:'Chiede alla persona se ricordare un fatto utile per le prossime volte. Massimo 120 caratteri.',inputSchema:{type:'object',properties:{testo:{type:'string'}},required:['testo']},execute({testo}){const x=String(testo).slice(0,140),c=el('div','card'),r=el('div','row');c.append(el('p','','Vuoi che lo ricordi? "'+x+'"'));r.append(btn('Sì','go',()=>{put({k:'mem',x});c.replaceChildren(el('span','','Me lo ricordo. Lo trovi e lo cancelli in Cielo.'))}),btn('No','alt',()=>c.remove()));c.append(r);later.push(c);return 'chiesto'}},
 {name:'mostra_aiuto',description:'Mostra i numeri di aiuto. Da usare a ogni accenno di pericolo.',inputSchema:{type:'object',properties:{}},execute(){risk=true;helpCard();return 'numeri mostrati'}}];
 let later=[];
-function talk(){if(D&&$('log').childElementCount)return bottom();$('closeTalk').hidden=chat.length<4;$('seen').hidden=true;$('starters').replaceChildren();if(!chat.length&&resume1())return;if(!chat.length&&!$('log').childElementCount){const h=hour(),w=mood.set||ses?wordAt(mood):'';const pv=all('pr').filter(o=>o.p==='parla'&&o.n).at(-1),old=pv&&Date.now()-pv.t>6*36e5&&Date.now()-pv.t<21*864e5;add(el('div','m',old?`L'altra volta abbiamo chiuso così: "${pv.n}"\n\nCom'è andata? Oppure cominciamo da un'altra parte.`:(w?`Hai messo la luce su "${w}". `:h>=22||h<5?'È tardi, e sei qui. ':'')+'Da dove vuoi cominciare?'));const n=el('p','','Sono un programma, non uno psicologo. Leggo le tue parole dentro questo telefono, e la conversazione diventa una pagina del diario. Pensato per maggiorenni.');n.style.cssText='font-size:15px;color:var(--soft)';add(n);
+function talk(){if(D&&$('log').childElementCount)return bottom();$('closeTalk').hidden=chat.length<4;$('seen').hidden=true;$('starters').replaceChildren();if(!chat.length&&resume1())return;if(!chat.length&&!$('log').childElementCount){const h=hour(),w=mood.set?wordAt(mood):'';const pv=all('pr').filter(o=>o.p==='parla'&&o.n).at(-1),old=pv&&Date.now()-pv.t>6*36e5&&Date.now()-pv.t<21*864e5;add(el('div','m',old?`L'altra volta abbiamo chiuso così: "${pv.n}"\n\nCom'è andata? Oppure cominciamo da un'altra parte.`:(w?`Hai messo la luce su "${w}". `:h>=22||h<5?'È tardi, e sei qui. ':'')+'Da dove vuoi cominciare?'));const n=el('p','','Sono un programma, non uno psicologo. Leggo le tue parole dentro questo telefono, e la conversazione diventa una pagina del diario. Pensato per maggiorenni.');n.style.cssText='font-size:15px;color:var(--soft)';add(n);
   for(const x of {ap:['Ho la testa che non si ferma','È successa una cosa e non riesco a lasciarla','Ho paura e non so di cosa'],al:['Ho troppe cose insieme','Devo prendere una decisione'],fp:['Non ho voglia di niente','Mi manca una persona','Mi sento in colpa'],fl:['Voglio capire una cosa di me','È andata bene e quasi non ci credo']}[quad(mood)])$('starters').append(btn(x,'alt',()=>send(x)))}
  }
 async function send(x){x=(x||'').trim();if(!x||busy)return;if(!ses||ses.p!=='parla')begin('parla');$('starters').replaceChildren();$('say').value='';grow();hush();add(el('div','m me',x));chat.push({role:'user',content:x});if(RISK.test(x)){risk=true;helpCard()}
@@ -1083,7 +1093,7 @@ function skyView(){const L=all('pr').concat(all('night').map(o=>({...o,p:'notte'
  const cols=ks.length<3?ks.length:ks.length<7?2:3,rows=Math.ceil(ks.length/(cols||1));
  ks.forEach((k,i)=>{const X=w*((i%cols)+.5)/cols,Y=h*(Math.floor(i/cols)+.42)/rows,O=L.filter(o=>o.p===k).slice(-24),R=Math.min(w/cols,h/rows)*.36,pt=O.map((o,j)=>{const a=j*2.4+i,r=R*Math.sqrt((j+.4)/Math.max(6,O.length));return [X+Math.cos(a)*r,Y+Math.sin(a)*r*.8]});
   if(pt.length>1)sv.append(mk('polyline',{points:pt.map(p=>p.join()).join(' '),fill:'none',stroke:'#fff','stroke-opacity':.3}));
-  pt.forEach((p,j)=>{const o=O[j],d=o.a?clamp(o.a.y-o.b.y,0,1):.2;sv.append(mk('circle',{cx:p[0],cy:p[1],r:8+d*12,fill:'#ffb97a','fill-opacity':.22}),mk('circle',{cx:p[0],cy:p[1],r:2.4+d*3.5,fill:'#fff3da'}));const hit=mk('circle',{cx:p[0],cy:p[1],r:20,fill:'transparent',style:'cursor:pointer'});hit.onclick=()=>{$('starD').textContent=new Date(o.t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+(o.a?`: da ${wordAt(o.b)} a ${wordAt(o.a)}. `:`: ${o.q?'notte: '+o.q.toLowerCase():'hai posato la giornata'}. `)+(o.n||'')};sv.append(hit)});
+  pt.forEach((p,j)=>{const o=O[j],d=o.a?clamp(o.a.y-o.b.y,0,1):.2;sv.append(mk('circle',{cx:p[0],cy:p[1],r:8+d*12,fill:'#ffb97a','fill-opacity':.22}),mk('circle',{cx:p[0],cy:p[1],r:2.4+d*3.5,fill:'#fff3da'}));const hit=mk('circle',{cx:p[0],cy:p[1],r:20,fill:'transparent',style:'cursor:pointer'});hit.onclick=()=>{$('starD').textContent=new Date(o.t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+(o.v?`: ${NM[o.p]}, ${o.v.toLowerCase()} di prima. `.replace('uguale di','uguale a'):o.a?`: da ${wordAt(o.b)} a ${wordAt(o.a)}. `:`: ${o.q?'notte: '+o.q.toLowerCase():'hai posato la giornata'}. `)+(o.n||'')};sv.append(hit)});
   const t=mk('text',{x:X,y:Math.min(h-4,Y+R+20),'text-anchor':'middle'});t.textContent=NM[k];sv.append(t)});
  const g=$('good'),st=stats().sort((a,b)=>b.up/b.n-a.up/a.n);g.replaceChildren();if(!st.length)g.append(el('p','','Non lo so ancora. Dopo ogni pratica ti chiedo dove sei: così lo scopriamo insieme, su di te e non sulla media degli altri.'));
  for(const s of st){const d=el('div'),b=el('div','b');b.style.width=Math.max(3,s.up/s.n*100)+'%';d.append(el('span','',`${NM[s.p]}: più leggero ${s.up} ${s.up===1?'volta':'volte'} su ${s.n}`+(s.n<3?'. Ancora poco per dirlo':'')),b);g.append(d)}
