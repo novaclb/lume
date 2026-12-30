@@ -1,13 +1,8 @@
-// Senza Firebase, Lume funziona lo stesso: lascia null.
-// Per scambiarvi le luci, sostituisci null con i dati che trovi in
-// Firebase > Impostazioni progetto > Le tue app > Configurazione SDK.
-// Esempio:
-// window.LUME_FIREBASE = {
-//   apiKey: "...",
-//   authDomain: "...",
-//   projectId: "...",
-//   storageBucket: "...",
-//   messagingSenderId: "...",
-//   appId: "..."
-// };
-window.LUME_FIREBASE = null;
+window.LUME_FIREBASE = {
+  apiKey: "AIzaSyATUx4pTWT7yogNLR9X-SNt5-ChNu3JrS4",
+  authDomain: "lume-ec17b.firebaseapp.com",
+  projectId: "lume-ec17b",
+  storageBucket: "lume-ec17b.firebasestorage.app",
+  messagingSenderId: "957201910614",
+  appId: "1:957201910614:web:5daf6218fb97e987cba4f7"
+};
